@@ -1,0 +1,1 @@
+好的OpenGL书籍都偏工具书，直接看书会比较懵逼，直接看这个教程就行：[OpenGL教程](https://learnopengl-cn.github.io/)
