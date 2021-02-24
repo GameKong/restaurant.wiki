@@ -1,4 +1,3 @@
-[[toc]]
 # require流程
 使用`require(modname)`加载模块，这个函数首先会查找`package.loaded`表（package.loaded中`储存或记录`着已经加载过的模块），如果modname模块加载过，则直接返回package.loaded储存的值，若模块未加载过，则为模块寻找`加载器`。
 
