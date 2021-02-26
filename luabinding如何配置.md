@@ -110,7 +110,7 @@ require使用modname作为参数，遵循`package.searchers`序列来寻找加�
         - 3.定义加载器函数luaopen_xx，一般来说，该函数内部会创建一个table作为模块的容器，并且将定义的库函数注册进该表中
         - 4.将C库函数编译成.so文件，并且放入指定的路径下。修改工程代码，根据不同平台设置cpath目录（当在lua代码中第一次require该模块就会调用该加载器加载模块）
 # cocos2dx提供的luabinding自动绑定工具
-cocos2d-x提供的lua-binding工具位于项目 tools/tolua 目录下, 可以看到里面有 genbindings.py, xx.ini等文件, 这些就是自定义代码导出策略的配置文件。
+cocos2d-x提供了一个lua自动绑定工具，我们可以自定义库函数，然后修改自动绑定的工具脚本和配置文件，运行脚本后就可以生成lua绑定的C代码，大大节省了lua绑定的时间，lua-binding工具位于项目 tools/tolua 目录下, 可以看到里面有 genbindings.py, xx.ini等文件, 这些就是自定义代码导出策略的配置文件。
 - 配置流程：
 	- 1.定义库函数，例如MyClass.cpp,MyClass.h
 	- 2.修改genbindings.py文件，这是生成lua-binding代码的脚本, 代码中的cmd_args = {'MyClass.ini' : ('mytestclass', 'lua_myclass_auto')}参数配置了需要导出的不同lua模块, 根据需要在这里添加条目即可. 括号里的第一个参数代表了模块名, 第二个参数代表了生成文件的名字。如果想要自定义生成目录, 可以修改output_dir变量。
