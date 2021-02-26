@@ -109,3 +109,18 @@ require使用modname作为参数，遵循`package.searchers`序列来寻找加�
         - 2.定义库函数注册列表
         - 3.定义加载器函数luaopen_xx，一般来说，该函数内部会创建一个table作为模块的容器，并且将定义的库函数注册进该表中
         - 4.将C库函数编译成.so文件，并且放入指定的路径下。修改工程代码，根据不同平台设置cpath目录（当在lua代码中第一次require该模块就会调用该加载器加载模块）
+# cocos2dx提供的luabinding自动绑定工具
+cocos2d-x提供的lua-binding工具位于项目 tools/tolua 目录下, 可以看到里面有 genbindings.py, xx.ini等文件, 这些就是自定义代码导出策略的配置文件。
+- 配置流程：
+	- 1.定义库函数，例如MyClass.cpp,MyClass.h
+	- 2.修改genbindings.py文件，这是生成lua-binding代码的脚本, 代码中的cmd_args = {'MyClass.ini' : ('mytestclass', 'lua_myclass_auto')}参数配置了需要导出的不同lua模块, 根据需要在这里添加条目即可. 括号里的第一个参数代表了模块名, 第二个参数代表了生成文件的名字。如果想要自定义生成目录, 可以修改output_dir变量。
+	- 3.定义自己的.ini文件，这里是导出配置的关键, cocos2dx.ini为例，以下是一些重要字段的作用：
+		- [cocos2d-x] 这里对应上文介绍的模块名, 要和第一个参数保持一致
+		- prefix 给所有生成的c函数添加前缀, 防止命名重复。
+		- target 导出的lua模块的命名空间。
+		- headers 这个参数可以设置一组头文件, 程序根据这个头文件及其包含的头文件, 抽取出c++声明的类, 作为导出对象。
+		- classes 这个参数配置基于正则表达式的模式列表, 过滤上一个参数提取出的类, 得到最终导出的类列表。
+		- skip 不想导出的类级函数, 用于处理一些和lua不兼容的c++参数, 比如 std::function, std::pair 等, 这些参数没法通过栈空间传递给lua, 因此也就没办法导出给lua使用, 需要排除掉。
+	- 4.运行genbindings.py文件，运行前需要安装相关的工具，具体可以看tools/tolua/README.mdown。
+	- 5.运行成功后，会生成lua绑定文件，将lua绑定文件放入工程中。
+	- 6.修改功能根目录的CmakeLists.txt文件，将新增的库文件和lua绑定文件及其头文件加入到编译列表中。
