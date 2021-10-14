@@ -39,3 +39,8 @@
 >                               开根号计算量大，使用近似的梯度值公式：G = ｜Gx｜ + ｜Gy｜
 
 ![](https://upload-images.jianshu.io/upload_images/12106762-321e230274ec51fc.png?imageMogr2/auto-orient/strip|imageView2/2/w/1078/format/webp)
+# 5.高斯模糊
+> 高斯模糊权重值计算公式：
+  ![](https://img-blog.csdnimg.cn/20190519094323419.png)
+> σ是标准方差，一般取值为1。 x,y是距离卷积核中心的横纵偏移量，根据该公式可以计算出高斯模糊卷积核。一个NxN的高斯核对一个WxH大小的图像进行卷积计算，需要进行NxNxWxH次，随着N不断增加采样次数会变得很大，可将N维卷积核抽象为2个大小为N的一维卷积核进行高斯模糊，也能获得近似的效果。
+![](https://upload-images.jianshu.io/upload_images/12106762-2cc606125a8703d5.png?imageMogr2/auto-orient/strip|imageView2/2/w/1079/format/webp)
