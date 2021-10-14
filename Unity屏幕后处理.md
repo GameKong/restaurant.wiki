@@ -33,3 +33,9 @@
 # 4.边缘检测
 1. 卷积核通常就是一个四边形网格区域，区域内每个方格的数字代表一个权重值，在对某个像素进行卷积时，将该像素放在四边形中心区域，然后依次计算卷积核中每个权重值和它覆盖的像素值的乘积并求和，最终得到一个结果值。不同的卷积核和算法能实现不同的效果。
 ![](https://upload-images.jianshu.io/upload_images/12106762-a262a12bac2d4a50.png?imageMogr2/auto-orient/strip|imageView2/2/w/1200/format/webp)
+
+2.边缘检测卷积核，两个方向的卷积核分别用于检测x方向和y方向上的边缘信息,使用边缘检测卷积核分别计算每个像素两个方向的梯度值Gx, Gy。 整体梯度值越大，越有可能是边缘点。
+>                                                          整体的梯度值公式：G = √Gx² + Gy²
+>                                                开根号计算量大，使用近似的梯度值公式：G = ｜Gx｜ + ｜Gy｜
+
+![](https://upload-images.jianshu.io/upload_images/12106762-321e230274ec51fc.png?imageMogr2/auto-orient/strip|imageView2/2/w/1078/format/webp)
